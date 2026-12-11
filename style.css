@@ -1,0 +1,238 @@
+/* ShiftSight — style.css
+   Warehouse look: concrete-gray background, rack-blue header, one safety-yellow
+   "floor tape" stripe. Mobile first; wider layouts start at 700px and 1000px. */
+
+:root {
+  --concrete: #e6e9eb;
+  --white: #ffffff;
+  --ink: #17202a;
+  --ink-light: #545e69;
+  --line: #d3d8dc;
+  --rack-blue: #1f4e8c;
+  --tape-yellow: #ffc20e;
+
+  --short-bg: #fde8e8;
+  --short-text: #a11d1d;
+  --short-edge: #dc3c3d;
+  --ok-bg: #e6f4e9;
+  --ok-text: #19662b;
+  --ok-edge: #0aac23;
+  --over-bg: #e5eefb;
+  --over-text: #1b4d96;
+  --over-edge: #257de0;
+  --warn-bg: #fff3d1;
+  --warn-text: #6b4a00;
+  --warn-edge: #fbb315;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--concrete);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+h1, h2, h3 { margin: 0; line-height: 1.2; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1rem; margin: 20px 0 8px; }
+p { margin: 0; }
+
+:focus-visible { outline: 3px solid var(--rack-blue); outline-offset: 2px; }
+
+.skip-link { position: absolute; left: 8px; top: -60px; padding: 8px 12px; background: var(--tape-yellow); color: var(--ink); }
+.skip-link:focus { top: 8px; }
+
+/* ---------- Header ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 10px 16px;
+  background: var(--rack-blue);
+  color: var(--white);
+  border-bottom: 6px solid var(--tape-yellow); /* the floor tape */
+}
+.brand { display: flex; align-items: center; gap: 8px; font-size: 1.4rem; }
+.brand img { border-radius: 6px; }
+.nav { display: flex; gap: 4px; overflow-x: auto; }
+.nav a {
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav a:hover { background: rgba(255, 255, 255, 0.15); }
+
+/* ---------- Layout ---------- */
+main {
+  display: grid;
+  gap: 16px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px;
+}
+section { scroll-margin-top: 120px; } /* so the sticky header doesn't cover headings */
+
+.panel {
+  min-width: 0;
+  padding: 16px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+.two-col { display: grid; gap: 16px; }
+
+/* ---------- Buttons and inputs ---------- */
+.btn {
+  min-height: 44px; /* big enough to tap with gloves on */
+  padding: 0 16px;
+  border: 1.5px solid #a9b1b8;
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover { background: #f2f4f5; }
+.btn-primary { background: var(--rack-blue); border-color: var(--rack-blue); color: var(--white); }
+.btn-primary:hover { background: #173b6b; }
+.btn-quiet { border-color: transparent; }
+
+label { font-weight: 600; }
+input, select {
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1.5px solid #a9b1b8;
+  border-radius: 6px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+}
+input.invalid { border-color: var(--short-edge); background: var(--short-bg); }
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr; /* phones: label above box */
+  gap: 4px;
+  max-width: 520px;
+}
+.inline { display: flex; align-items: center; gap: 8px; }
+
+.hint, .credit, .unit { color: var(--ink-light); font-size: 0.9rem; }
+.hint { margin-top: 8px; }
+.error { color: var(--short-text); font-weight: 600; margin-top: 8px; }
+.error:empty, .status:empty { display: none; }
+.status { margin: 8px 0; color: var(--ink-light); }
+
+/* ---------- Tables ---------- */
+.table-scroll { overflow-x: auto; } /* wide tables scroll sideways on phones */
+table { border-collapse: collapse; }
+th, td { padding: 4px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+thead th { color: var(--ink-light); font-size: 0.9rem; }
+tbody th, tfoot th, thead th:first-child {
+  position: sticky; /* area names stay visible while scrolling */
+  left: 0;
+  background: var(--white);
+  text-align: left;
+  padding-right: 12px;
+}
+tbody th small { display: block; color: var(--ink-light); font-weight: 400; font-size: 0.8rem; }
+tfoot td, tfoot th { font-weight: 700; border-bottom: 0; padding-top: 8px; }
+
+.areas-table th:not(:first-child), .areas-table td { text-align: left; }
+.areas-table thead th { white-space: normal; vertical-align: bottom; }
+.areas-table .unit { display: block; font-weight: 400; }
+.areas-table input { width: 6rem; text-align: right; }
+.grid input { width: 4.6rem; text-align: right; }
+
+/* Short / OK / Over labels: symbol + word + color, never color alone */
+.tag {
+  display: inline-block;
+  min-width: 4.8rem;
+  padding: 4px 8px;
+  border-left: 4px solid;
+  border-radius: 3px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+}
+.tag.short { background: var(--short-bg); color: var(--short-text); border-color: var(--short-edge); }
+.tag.ok { background: var(--ok-bg); color: var(--ok-text); border-color: var(--ok-edge); }
+.tag.over { background: var(--over-bg); color: var(--over-text); border-color: var(--over-edge); }
+.tag.warn { background: var(--warn-bg); color: var(--warn-text); border-color: var(--warn-edge); min-width: 0; margin: 4px 4px 0 0; }
+
+.key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 12px; color: var(--ink-light); font-size: 0.9rem; }
+.key .tag { min-width: 0; }
+
+.summary {
+  margin: 8px 0 12px;
+  padding-left: 12px;
+  border-left: 6px solid var(--tape-yellow);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.summary.short { border-color: var(--short-edge); }
+.summary.ok { border-color: var(--ok-edge); }
+
+/* ---------- Chart ---------- */
+.chart-box { position: relative; height: 280px; }
+
+/* ---------- Weather ---------- */
+.forecast { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 8px; }
+.forecast li { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.forecast li.flagged { border-left: 6px solid var(--warn-edge); }
+.forecast li > strong, .forecast li > span, .forecast li > small { display: block; }
+.forecast small { color: var(--ink-light); }
+.forecast .tag { display: inline-block; }
+
+/* ---------- Saved plans ---------- */
+.saved-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.saved-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.saved-list small { display: block; color: var(--ink-light); }
+.saved-list .buttons { display: flex; gap: 8px; }
+.saved-list .empty { color: var(--ink-light); border-style: dashed; }
+
+.footer { max-width: 1280px; margin: 0 auto; padding: 0 16px 24px; color: var(--ink-light); font-size: 0.85rem; }
+
+/* ---------- Tablet and up ---------- */
+@media (min-width: 700px) {
+  main { padding: 24px; gap: 20px; }
+  .panel { padding: 20px; }
+  .forecast { grid-template-columns: 1fr 1fr; }
+  .field-row { grid-template-columns: auto 1fr; align-items: center; gap: 8px 12px; }
+  .summary { font-size: 1.9rem; }
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 1000px) {
+  .two-col { grid-template-columns: 1fr 1fr; align-items: start; }
+  .chart-box { height: 320px; }
+}
