@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShiftSight: warehouse staffing dashboard</title>
+  <meta name="description" content="See how many workers each warehouse area needs each hour, spot short-staffed hours, and check the weather. Works offline.">
+  <meta name="theme-color" content="#1f4e8c">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js from a CDN. "defer" runs scripts in order after the page loads. -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <h1 class="brand">
+      <img src="icons/icon-192.png" alt="" width="32" height="32">
+      ShiftSight
+    </h1>
+    <nav class="nav" aria-label="Sections">
+      <a href="#plan">Plan</a>
+      <a href="#gaps">Gaps</a>
+      <a href="#weather">Weather</a>
+      <a href="#saved">Saved</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- 1. Input form -->
+    <section class="panel" id="plan" aria-labelledby="plan-title">
+      <div class="panel-head">
+        <h2 id="plan-title">Plan the shift</h2>
+        <button type="button" class="btn" id="sample-btn">Load sample shift</button>
+      </div>
+
+      <form id="plan-form" novalidate>
+        <div class="field-row">
+          <label for="shift-name">Shift name</label>
+          <input type="text" id="shift-name" maxlength="40" autocomplete="off">
+          <label for="start-hour">Start time</label>
+          <select id="start-hour"></select>
+        </div>
+
+        <h3>Areas</h3>
+        <div class="table-scroll">
+          <table class="areas-table">
+            <thead>
+              <tr>
+                <th scope="col">Area</th>
+                <th scope="col">Rate <span class="unit">units per worker per hour</span></th>
+                <th scope="col">Workers scheduled</th>
+              </tr>
+            </thead>
+            <tbody id="areas-body"></tbody>
+          </table>
+        </div>
+
+        <h3>Planned units per hour</h3>
+        <div class="table-scroll">
+          <table class="grid" id="volume-table"></table>
+        </div>
+
+        <p class="error" id="form-error" role="alert"></p>
+        <p class="hint">Workers needed = planned units ÷ rate, rounded up.</p>
+      </form>
+    </section>
+
+    <!-- 2 and 3. Staffing calculator results: gap table -->
+    <section class="panel" id="gaps" aria-labelledby="gaps-title">
+      <h2 id="gaps-title">Staffing gaps</h2>
+      <p class="summary" id="summary"></p>
+      <div class="table-scroll">
+        <table class="grid" id="gap-table"></table>
+      </div>
+      <p class="key">
+        <span class="tag short">▼ Short</span> not enough workers
+        <span class="tag ok">✓ OK</span> exactly right
+        <span class="tag over">▲ Over</span> extra workers
+      </p>
+    </section>
+
+    <div class="two-col">
+      <!-- 3. One chart -->
+      <section class="panel" id="chart-panel" aria-labelledby="chart-title">
+        <div class="panel-head">
+          <h2 id="chart-title">Volume vs. capacity</h2>
+          <label class="inline">Area
+            <select id="chart-area"></select>
+          </label>
+        </div>
+        <div class="chart-box">
+          <canvas id="chart" role="img" aria-label="Line chart of planned units against staffed capacity by hour"></canvas>
+        </div>
+        <p class="hint" id="chart-note"></p>
+      </section>
+
+      <!-- 4. Weather API -->
+      <section class="panel" id="weather" aria-labelledby="weather-title">
+        <div class="panel-head">
+          <h2 id="weather-title">Weather</h2>
+          <button type="button" class="btn" id="weather-btn">Refresh</button>
+        </div>
+        <p class="hint">7-day forecast for <span id="weather-place"></span>. Bad-weather days can mean call-outs and late trucks.</p>
+        <p class="status" id="weather-status" role="status"></p>
+        <ul class="forecast" id="forecast"></ul>
+        <p class="credit">Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0)</p>
+      </section>
+    </div>
+
+    <!-- 5. Saved plans -->
+    <section class="panel" id="saved" aria-labelledby="saved-title">
+      <div class="panel-head">
+        <h2 id="saved-title">Saved plans</h2>
+        <button type="button" class="btn btn-primary" id="save-btn">Save this plan</button>
+      </div>
+      <p class="status" id="save-status" role="status"></p>
+      <ul class="saved-list" id="saved-list"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>All data is made up. No real company data is used. Plans are saved only in this browser.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "ShiftSight: warehouse staffing dashboard",
+  "short_name": "ShiftSight",
+  "description": "See how many workers each area needs each hour, spot short-staffed hours, and check the weather.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e6e9eb",
+  "theme_color": "#1f4e8c",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
