@@ -126,7 +126,7 @@ function buildForm() {
   // Volume grid: one row per area, one box per hour
   let html = '<thead><tr><th scope="col">Area</th>';
   for (let h = 0; h < SHIFT_HOURS; h++) {
-    html += `<th scope="col">${hourLabel(h)}</th>`;
+    html += `<th scope="col" id="hour-${h}">${hourLabel(h)}</th>`;
   }
   html += '</tr></thead><tbody>';
 
@@ -292,12 +292,14 @@ function showFixMessage() {
   summary.textContent = 'Fix the highlighted boxes to see the staffing gaps.';
   summary.className = 'summary';
   document.getElementById('gap-table').innerHTML = '';
-  document.getElementById('chart-note').textContent = 'Fix the highlighted boxes to update the chart.';
+  document.getElementById('chart-box').hidden = true; // hide the old chart so it can't mislead
+  document.getElementById('chart-note').textContent = 'Fix the highlighted boxes to see the chart.';
 }
 
 // ---------- Chart: planned units vs. staffed capacity for one area ----------
 function renderChart() {
   const note = document.getElementById('chart-note');
+  document.getElementById('chart-box').hidden = false; // numbers are valid again, so show the chart
   if (typeof Chart === 'undefined') {
     note.textContent = 'The chart needs an internet connection the first time you open ShiftSight.';
     return;
@@ -546,14 +548,25 @@ function renderWeather(daily) {
 }
 
 // ---------- Button and menu actions ----------
+// Changes only the hour labels in the volume grid, so anything typed in the boxes stays.
+function updateHourLabels() {
+  for (let h = 0; h < SHIFT_HOURS; h++) {
+    document.getElementById('hour-' + h).textContent = hourLabel(h);
+    for (let a = 0; a < plan.areas.length; a++) {
+      const box = document.getElementById('vol-' + a + '-' + h);
+      box.setAttribute('aria-label', plan.areas[a].name + ' units at ' + hourLabel(h));
+    }
+  }
+}
+
 function changeStartTime() {
-  update();
-  buildForm(); // redraw the hour labels in the volume grid
+  update(); // reads the new start time (and checks every box)
+  updateHourLabels();
 }
 
 function changeChartArea(event) {
   chartArea = Number(event.target.value);
-  renderChart();
+  update(); // goes through the same invalid-input check as typing
 }
 
 function loadSample() {

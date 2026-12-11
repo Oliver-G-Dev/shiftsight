@@ -2,7 +2,7 @@
 // It saves the core files when installed, then serves them from the cache.
 // Change CACHE_NAME (v1 → v2) whenever you update the site, so phones get the new files.
 
-const CACHE_NAME = 'shiftsight-v2';
+const CACHE_NAME = 'shiftsight-v3';
 
 const CORE_FILES = [
   './',
